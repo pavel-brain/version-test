@@ -3,7 +3,7 @@
 #include <vcl.h>
 #pragma hdrstop
 
-#include "cbuilder_unit.h"
+#include "cbuilder_unit_vcl.h"
 #include "..\ver-test.hpp"
 
 //---------------------------------------------------------------------------

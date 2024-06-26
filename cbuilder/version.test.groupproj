@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{27984372-E561-470C-94A3-9DABFA9F3F8F}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="version.test.fmx.cbproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="version.test.vcl.cbproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="version_test_fmx">
+        <MSBuild Projects="version.test.fmx.cbproj"/>
+    </Target>
+    <Target Name="version_test_fmx:Clean">
+        <MSBuild Projects="version.test.fmx.cbproj" Targets="Clean"/>
+    </Target>
+    <Target Name="version_test_fmx:Make">
+        <MSBuild Projects="version.test.fmx.cbproj" Targets="Make"/>
+    </Target>
+    <Target Name="version_test_vcl">
+        <MSBuild Projects="version.test.vcl.cbproj"/>
+    </Target>
+    <Target Name="version_test_vcl:Clean">
+        <MSBuild Projects="version.test.vcl.cbproj" Targets="Clean"/>
+    </Target>
+    <Target Name="version_test_vcl:Make">
+        <MSBuild Projects="version.test.vcl.cbproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="version_test_fmx;version_test_vcl"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="version_test_fmx:Clean;version_test_vcl:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="version_test_fmx:Make;version_test_vcl:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

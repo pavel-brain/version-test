@@ -1,7 +1,7 @@
 object fmVerTest: TfmVerTest
   Left = 0
   Top = 0
-  Caption = 'Ver test'
+  Caption = 'Version test VCL'
   ClientHeight = 350
   ClientWidth = 484
   Color = clBtnFace
@@ -22,7 +22,7 @@ object fmVerTest: TfmVerTest
     Lines.Strings = (
       'mLog')
     TabOrder = 0
-    ExplicitWidth = 615
-    ExplicitHeight = 414
+    ExplicitWidth = 480
+    ExplicitHeight = 349
   end
 end

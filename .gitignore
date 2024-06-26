@@ -1,8 +1,11 @@
+# QT files and directories
 build-*
 release-*
+*.user
+
+# Embarcadero files and directories
 Win32
 Win64
+Android
 __*
-
-*.user
 *.local

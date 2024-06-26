@@ -1,7 +1,7 @@
 //---------------------------------------------------------------------------
 
-#ifndef cbuilder_unitH
-#define cbuilder_unitH
+#ifndef cbuilder_unit_vclH
+#define cbuilder_unit_vclH
 //---------------------------------------------------------------------------
 #include <System.Classes.hpp>
 #include <Vcl.Controls.hpp>

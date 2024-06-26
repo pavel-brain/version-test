@@ -38,16 +38,21 @@ public:
 		// Поддержка ANSI C
 		#if defined(__STDC__)
 			list.push_back("ANSI C compatible");
+		#else
+			list.push_back("ANSI C not compatible");
 		#endif
 
 		// Конфигурация исполяемого файла (Отладка / Релиз)
+		bool debug_release = false;
 		#if defined(QT_DEBUG) || defined(_DEBUG)
 			list.push_back("Debug version of programm");
-		#elif defined(QT_RELEASE) || defined(QT_NDEBUG) || defined(RELEASE) || defined(NDEBUG)
-			list.push_back("Release version of programm");
-		#else
-			list.push_back("Release or debug not recognized");
+			debug_release = true;
 		#endif
+		#if defined(QT_RELEASE) || defined(QT_NDEBUG) || defined(RELEASE) || defined(NDEBUG)
+			list.push_back("Release version of programm");
+			debug_release = true;
+		#endif
+		if(!debug_release) list.push_back("Release or Debug not recognized");
 
 		// Архитектура ОС (x32 / x64)
 		sz = sizeof(int *);
@@ -68,14 +73,15 @@ public:
 		// Платформа исполнения ОС
 		#if defined(_WIN32) || defined(_WIN64)
 			list.push_back("Platform: Windows");
-		#elif defined(__linux__)
+		#endif
+		#if defined(__linux__)
 			list.push_back("Platform: Linux");
-		#elif defined(__APPLE__)
+		#endif
+		#if defined(__APPLE__)
 			list.push_back("Platform: Macintosh");
-		#elif defined(__ANDROID__)
+		#endif
+		#if defined(__ANDROID__)
 			list.push_back("Platform: Android");
-		#else
-			list.push_back("Platform: Undefined");
 		#endif
 
 		// Проверка среды (компилятора)
@@ -110,7 +116,7 @@ public:
 
 		// Версия программы извлеченная из недр винды
 		#if defined(_WIN32) || defined(_WIN64)
-            list.push_back("AppVersion: " + getAppVersion());
+			list.push_back("WIN AppVersion: " + getAppVersion());
         #endif
 
 		// Версия программы заданная в QT
