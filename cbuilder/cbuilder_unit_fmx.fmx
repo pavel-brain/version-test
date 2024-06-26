@@ -1,0 +1,24 @@
+object fmVerTestFmx: TfmVerTestFmx
+  Left = 0
+  Top = 0
+  Caption = 'Version test fmx'
+  ClientHeight = 288
+  ClientWidth = 400
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object mLog: TMemo
+    Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+    DataDetectorTypes = []
+    Align = Client
+    Size.Width = 400.000000000000000000
+    Size.Height = 288.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+    Viewport.Width = 396.000000000000000000
+    Viewport.Height = 284.000000000000000000
+  end
+end
