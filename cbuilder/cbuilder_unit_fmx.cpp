@@ -4,7 +4,7 @@
 #pragma hdrstop
 
 #include "cbuilder_unit_fmx.h"
-#include "..\ver-test.hpp"
+#include "..\ver-test.h"
 
 //---------------------------------------------------------------------------
 #pragma package(smart_init)
@@ -18,14 +18,24 @@ __fastcall TfmVerTestFmx::TfmVerTestFmx(TComponent* Owner)
 //---------------------------------------------------------------------------
 void __fastcall TfmVerTestFmx::FormCreate(TObject *Sender)
 {
-	std::vector<std::string> lst;
+	Caption = APP_NAME " v" APP_VERSION;
 
-	crosslib_Version::test(lst);
-
-    mLog->Lines->Clear();
-
-	for(std::vector<std::string>::iterator it = lst.begin(); it != lst.end(); it++) {
+	VersionTest::Result info = VersionTest::info();
+	for (VersionTest::Result::const_iterator it = info.begin(); it != info.end(); it++)
+    {
 		mLog->Lines->Add(it->c_str());
 	}
 }
 //---------------------------------------------------------------------------
+void __fastcall TfmVerTestFmx::bCloseClick(TObject *Sender)
+{
+    Close();
+}
+//---------------------------------------------------------------------------
+
+void __fastcall TfmVerTestFmx::FormResize(TObject *Sender)
+{
+	bClose->Position->X = (pBottom->Width - bClose->Width) / 2;
+}
+//---------------------------------------------------------------------------
+

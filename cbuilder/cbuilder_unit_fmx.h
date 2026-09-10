@@ -11,12 +11,17 @@
 #include <FMX.Memo.Types.hpp>
 #include <FMX.ScrollBox.hpp>
 #include <FMX.Types.hpp>
+#include <FMX.StdCtrls.hpp>
 //---------------------------------------------------------------------------
 class TfmVerTestFmx : public TForm
 {
 __published:	// IDE-managed Components
 	TMemo *mLog;
+	TPanel *pBottom;
+	TButton *bClose;
 	void __fastcall FormCreate(TObject *Sender);
+	void __fastcall bCloseClick(TObject *Sender);
+	void __fastcall FormResize(TObject *Sender);
 private:	// User declarations
 public:		// User declarations
 	__fastcall TfmVerTestFmx(TComponent* Owner);

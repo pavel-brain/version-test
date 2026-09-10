@@ -1,5 +1,5 @@
 # QT files and directories
-build-*
+build*
 release-*
 *.user
 
