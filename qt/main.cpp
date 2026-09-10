@@ -11,8 +11,8 @@ int main(int argc, char* argv[])
 
     qDebug() << APP_NAME " v" APP_VERSION;
 
-    Result info = VersionTest::info();
-    for (Result::const_iterator it = info.begin(); it != info.end(); it++)
+    VersionTest::Result info = VersionTest::info();
+    for (VersionTest::Result::const_iterator it = info.begin(); it != info.end(); it++)
     {
         // out << it->c_str() << Qt::endl;
         qDebug() << it->c_str();
