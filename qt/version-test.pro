@@ -1,14 +1,12 @@
 QT       += core gui
 
-greaterThan(QT_MAJOR_VERSION, 4): QT += widgets network
+greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 CONFIG += c++11 c++14 c++17 c++2a c++2b
 VERSION = 1.0.6.3
 DEFINES += \
     APP_NAME=\\\"$$TARGET\\\" \
     APP_VERSION=\\\"$$VERSION\\\"
-
-win32:LIBS += -lVersion
 
 INCLUDEPATH += ..
 
